@@ -2,12 +2,11 @@
 
 欢迎一起把这份资料整理得更准、更干净。不管你懂不懂写代码，都能帮忙。
 
-## 最欢迎的四类贡献
+## 最欢迎的三类贡献
 
-1. **错字与排版勘误**：阅读 [`knowledge/`](./knowledge/README.md) 时发现错别字、断行异常、OCR 残字或死链，直接提 PR 或开 [勘误 Issue](https://github.com/zenoyang-ai/nihaixia-knowledge-graph/issues/new?template=1-correction.yml)。
-2. **三大经典接力校勘**：[`knowledge/04-人纪学习资料/经方与内经节选/`](./knowledge/04-人纪学习资料/经方与内经节选/README.md) 中的《黄帝内经》《伤寒论》《金匮要略》目前只收录了前序可读章节，欢迎按章节校对、补全干净文本。
-3. **图谱节点与关系补充**：修改 [`docs/data/graph.json`](./docs/data/graph.json) 补充新概念、原话出处或常见误区。
-4. **网站体验与天纪提示词优化**：改进 [`docs/`](./docs/) 的前端交互，或完善 [`skills/nihaixia-tianji/`](./skills/nihaixia-tianji/README.md)。
+1. **错字与排版勘误**：阅读 [`knowledge/`](./knowledge/README.md) 时发现错别字、断行异常或死链，直接提 PR 或开 [勘误 Issue](https://github.com/zenoyang-ai/nihaixia-knowledge-graph/issues/new?template=1-correction.yml)。
+2. **图谱节点与关系补充**：修改 [`docs/data/graph.json`](./docs/data/graph.json) 补充新概念、原话出处或常见误区。
+3. **网站体验与天纪提示词优化**：改进 [`docs/`](./docs/) 的前端交互，或完善 [`skills/nihaixia-tianji/`](./skills/nihaixia-tianji/README.md)。
 
 ## 提交前守住 4 条底线
 

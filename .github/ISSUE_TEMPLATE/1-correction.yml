@@ -1,5 +1,5 @@
-name: 内容勘误 / 古籍校勘
-description: 反馈错别字、OCR 残留、死链，或补充已校勘的《黄帝内经》《伤寒论》《金匮要略》章节
+name: 内容勘误
+description: 反馈错别字、排版格式或死链问题
 title: "[勘误] "
 labels: ["documentation"]
 body:

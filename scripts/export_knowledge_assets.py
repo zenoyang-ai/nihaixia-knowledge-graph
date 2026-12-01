@@ -1263,8 +1263,7 @@ def clean_sources_public_book(book_dir: Path, title: str, min_page: int) -> str:
     notice = (
         f"# {title}\n\n"
         + LEARNING_BANNER_NI
-        + "> **校勘状态说明**：本文件为已核验完成的前序可读章节（`public_ready`），完整保留原典条文与历史剂量原貌；"
-        "其余篇章因原始扫描 OCR 质量尚待人工校勘，暂不盲目入库，后续校勘完成将持续补充。\n\n"
+        + "\n"
     )
     return notice + "\n\n".join(pages_text)
 
@@ -1325,15 +1324,15 @@ def export_library_texts(raw_ima_dir: Path, raw_ocr_dir: Path, sources_public_di
         classics_dir = sources_public_dir / "classics"
         write_clean(
             renji_dir / "经方与内经节选" / "黄帝内经注解-节选.md",
-            clean_sources_public_book(classics_dir / "huangdi-neijing", "黄帝内经注解（节选·持续校勘中）", min_page=5),
+            clean_sources_public_book(classics_dir / "huangdi-neijing", "黄帝内经注解（节选）", min_page=5),
         )
         write_clean(
             renji_dir / "经方与内经节选" / "伤寒论注解-节选.md",
-            clean_sources_public_book(classics_dir / "shanghan-lun", "伤寒论注解（节选·持续校勘中）", min_page=7),
+            clean_sources_public_book(classics_dir / "shanghan-lun", "伤寒论注解（节选）", min_page=7),
         )
         write_clean(
             renji_dir / "经方与内经节选" / "金匮要略注解-节选.md",
-            clean_sources_public_book(classics_dir / "jin-kuei-yao-lue", "金匮要略注解（节选·持续校勘中）", min_page=8),
+            clean_sources_public_book(classics_dir / "jin-kuei-yao-lue", "金匮要略注解（节选）", min_page=8),
         )
 
     renji_readme = """# 人纪学习资料
@@ -1342,18 +1341,17 @@ def export_library_texts(raw_ima_dir: Path, raw_ocr_dir: Path, sources_public_di
 
 > **阅读提醒**：古籍和课堂实录里保留的历史剂量、附方与灸法均为文献原貌，只供学习参考，**不要照方抓药或自行施治**。身体不适请找正规执业医师。
 
-## 目录与校勘进度
+## 目录
 
-| 文件 / 文件夹 | 进度 | 内容 |
+| 文件 / 文件夹 | 收录范围 | 内容 |
 |------------|------|------|
 | [针灸大成/](./针灸大成/README.md) | 已全本分卷 | 明·杨继洲原著（公有领域），按卷一至卷十拆分 |
 | [人纪-针灸篇/](./人纪-针灸篇/README.md) | 已完整分章 | 人纪·针灸篇课堂实录整理，保留时间码，拆为 8 章 |
 | [神农本草经/](./神农本草经/README.md) | 已全本分卷 | 自序、药性总义、上/中/下三经与增补本草，共 5 卷 |
-| [经方与内经节选/](./经方与内经节选/README.md) | 持续校勘中 | [黄帝内经注解](./经方与内经节选/黄帝内经注解-节选.md) · [伤寒论注解](./经方与内经节选/伤寒论注解-节选.md) · [金匮要略注解](./经方与内经节选/金匮要略注解-节选.md) |
+| [经方与内经节选/](./经方与内经节选/README.md) | 节选收录 | [黄帝内经注解](./经方与内经节选/黄帝内经注解-节选.md) · [伤寒论注解](./经方与内经节选/伤寒论注解-节选.md) · [金匮要略注解](./经方与内经节选/金匮要略注解-节选.md) |
 
-## 这里没有的内容
+## 收录边界
 
-- 扫描乱码还没校对完的章节暂不放入，校好后再补；
 - 《汉唐方剂讲解》《人纪班闭门课》和具体患者医案全文不收录，只在知识图谱里保留辨证框架。
 """
     write_clean(renji_dir / "README.md", renji_readme)
@@ -1518,15 +1516,13 @@ def ensure_library_sub_readmes() -> None:
     renji_excerpts_dir = KNOWLEDGE_DIR / "04-人纪学习资料" / "经方与内经节选"
     if renji_excerpts_dir.exists():
         excerpts_readme = (
-            "# 经方与内经注解节选（持续校勘中）\n\n"
+            "# 经方与内经注解节选\n\n"
             + LEARNING_BANNER_NI
-            + "> **校勘进度说明**：本目录只放已完成人工初校、无 OCR 乱码的前序可读章节；"
-            + "其余扫描章节校对完毕后会分批补齐，也欢迎通过 [CONTRIBUTING.md](../../../CONTRIBUTING.md) 一起参与校勘。\n\n"
-            + "## 已校勘文件目录\n\n"
-            + "| 文件 | 已收录内容范围 | 对应图谱节点 |\n"
+            + "\n## 文件目录\n\n"
+            + "| 文件 | 收录内容范围 | 对应图谱节点 |\n"
             + "|------|---------------|-------------|\n"
-            + "| [黄帝内经注解-节选.md](./黄帝内经注解-节选.md) | 素问序言、上古天真论等前序可读章节（约 4.7 万字） | `黄帝内经` · `阴阳` · `五行` |\n"
-            + "| [伤寒论注解-节选.md](./伤寒论注解-节选.md) | 伤寒论序言、辨太阳病脉证并治已核验章节（约 4.7 万字） | `伤寒论` · `六经辨证` · `经方` |\n"
+            + "| [黄帝内经注解-节选.md](./黄帝内经注解-节选.md) | 素问序言、上古天真论等前序章节（约 4.7 万字） | `黄帝内经` · `阴阳` · `五行` |\n"
+            + "| [伤寒论注解-节选.md](./伤寒论注解-节选.md) | 伤寒论序言、辨太阳病脉证并治相关章节（约 4.7 万字） | `伤寒论` · `六经辨证` · `经方` |\n"
             + "| [金匮要略注解-节选.md](./金匮要略注解-节选.md) | 金匮前言、续伤寒篇与脏腑经络先后病脉证节选（约 1.8 万字） | `金匮要略` · `方证对应` |\n"
         )
         write_clean(renji_excerpts_dir / "README.md", excerpts_readme)
@@ -1553,7 +1549,7 @@ def write_knowledge_top_docs(counts=None) -> None:
 | [`01-知识图谱笔记/`](./01-知识图谱笔记/README.md) | 在线查概念 / 导入 Obsidian | 与网站同步的 {nodes_cnt} 张节点卡 + {articles_cnt} 篇专题 + 2 条学习路径，卡片「原始出处」已直接链接到本仓原文分章 |
 | [`02-AI知识库语料包/`](./02-AI知识库语料包/README.md) | 喂给 AI 陪读或搭 RAG | 合并单文件 `nihaixia-corpus-all.md`、`nodes/articles/edges.jsonl`、5 套天纪提示词与 `MANIFEST.json` |
 | [`03-天纪学习资料/`](./03-天纪学习资料/README.md) | 系统读《天纪》 | 《天机道》《地脉道》《人间道（3 卷）》《易经64卦图》、听课笔记与紫微核心框架速查 |
-| [`04-人纪学习资料/`](./04-人纪学习资料/README.md) | 系统读《人纪》与经典 | 《针灸大成（10 卷）》《人纪·针灸篇（8 章）》《神农本草经（5 卷）》及内经/伤寒/金匮已校勘节选 |
+| [`04-人纪学习资料/`](./04-人纪学习资料/README.md) | 系统读《人纪》与经典 | 《针灸大成（10 卷）》《人纪·针灸篇（8 章）》《神农本草经（5 卷）》及内经/伤寒/金匮节选 |
 | [`05-公开讲座与访谈/`](./05-公开讲座与访谈/README.md) | 零基础入门 / 经方心法串讲 | 《梁冬对话倪海厦（7 讲）》《仲景心法（7 讲）》《扶阳论坛》《经方的妙用》公开讲座文字稿 |
 
 ## 数据同步
